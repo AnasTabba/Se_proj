@@ -1,0 +1,16 @@
+{
+  "name": "travel-planner",
+  "version": "1.0.0",
+  "description": "A modern travel planner application to help users plan trips with destination suggestions and budget-based itineraries",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 8080 -o"
+  },
+  "keywords": ["travel", "planner", "itinerary", "vacation"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
+

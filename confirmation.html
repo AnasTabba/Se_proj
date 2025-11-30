@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | SAFAR</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/confirmation.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="confirmation-main">
+        <div class="container">
+            <div class="confirmation-container">
+                <!-- Success Animation -->
+                <div class="success-animation">
+                    <div class="checkmark-circle">
+                        <svg class="checkmark" width="80" height="80" viewBox="0 0 80 80">
+                            <circle class="checkmark-circle-bg" cx="40" cy="40" r="38" stroke="#10B981" stroke-width="3" fill="none"/>
+                            <path class="checkmark-check" d="M20 40L35 55L60 30" stroke="#10B981" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="confirmation-header">
+                    <h1>Booking Confirmed! 🎉</h1>
+                    <p>Your trip is all set. Get ready for an amazing adventure!</p>
+                </div>
+
+                <!-- Booking Details Card -->
+                <div class="confirmation-card">
+                    <div class="card-header">
+                        <h2>Booking Details</h2>
+                        <span class="status-badge confirmed">Confirmed</span>
+                    </div>
+
+                    <div class="booking-info">
+                        <div class="info-row">
+                            <span class="info-label">Booking ID</span>
+                            <span class="info-value" id="bookingId">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Booking Date</span>
+                            <span class="info-value" id="bookingDate">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email</span>
+                            <span class="info-value" id="bookingEmail">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Total Amount</span>
+                            <span class="info-value total" id="bookingTotal">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trip Details -->
+                <div class="confirmation-card">
+                    <h2>Your Trips</h2>
+                    <div id="tripDetails" class="trip-details">
+                        <!-- Trip items will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Next Steps -->
+                <div class="confirmation-card">
+                    <h2>What's Next?</h2>
+                    <div class="next-steps">
+                        <div class="step-item">
+                            <div class="step-icon">📧</div>
+                            <div class="step-content">
+                                <h3>Check Your Email</h3>
+                                <p>We've sent your booking confirmation and itinerary details</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">📅</div>
+                            <div class="step-content">
+                                <h3>Add to Calendar</h3>
+                                <p>Don't forget to mark your travel dates</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">📱</div>
+                            <div class="step-content">
+                                <h3>Stay Updated</h3>
+                                <p>We'll send you reminders and updates before your trip</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="confirmation-actions">
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="4" y="3" width="12" height="4" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="2" y="7" width="16" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="4" y="11" width="12" height="6" fill="currentColor"/>
+                        </svg>
+                        Download Receipt
+                    </button>
+                    <a href="my-trips.html" class="btn btn-outline">View My Trips</a>
+                    <a href="dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+                </div>
+
+                <!-- Support Section -->
+                <div class="support-section">
+                    <p>Need help? Contact our 24/7 support team</p>
+                    <div class="support-links">
+                        <a href="#">📞 Call Us</a>
+                        <a href="#">💬 Live Chat</a>
+                        <a href="#">✉️ Email Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/confirmation.js"></script>
+</body>
+</html>
+

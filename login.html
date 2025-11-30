@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SAFAR</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Image/Testimonials -->
+        <div class="auth-left">
+            <div class="auth-bg-overlay"></div>
+            <div class="auth-content">
+                <div class="logo-auth">
+                    <svg width="50" height="50" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="15" stroke="white" stroke-width="2" fill="none"/>
+                        <path d="M20 10L25 20L20 30L15 20L20 10Z" fill="white"/>
+                    </svg>
+                    <span>SAFAR</span>
+                </div>
+                
+                <div class="quote-container">
+                    <p class="quote">"The world is a book, and those who do not travel read only one page."</p>
+                    <p class="quote-author">- Saint Augustine</p>
+                </div>
+
+                <div class="testimonials-carousel">
+                    <div class="testimonial active">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <p>"TravelPlanner made organizing our honeymoon so easy! Found perfect destinations within our budget."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SM</div>
+                            <div>
+                                <div class="author-name">Sarah Miller</div>
+                                <div class="author-location">New York, USA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-logo-mobile">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="15" stroke="#2D3748" stroke-width="2" fill="none"/>
+                        <path d="M20 10L25 20L20 30L15 20L20 10Z" fill="#2D3748"/>
+                    </svg>
+                    <span>SAFAR</span>
+                </div>
+
+                <!-- Tab Selector -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="signup">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="auth-form" id="loginForm">
+                    <h2>Welcome Back</h2>
+                    <p class="form-subtitle">Sign in to continue your journey</p>
+
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M3 4H17V16H3V4Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                    <path d="M3 4L10 11L17 4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                </svg>
+                                <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                                <span class="validation-icon"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M7 8V5C7 3.34315 8.34315 2 10 2C11.6569 2 13 3.34315 13 5V8" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                <input type="password" id="loginPassword" placeholder="••••••••" required>
+                                <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M10 4C5 4 2 10 2 10s3 6 8 6 8-6 8-6-3-6-8-6z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                        <circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Log In</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="divider">
+                            <span>or</span>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary btn-full" id="guestBtn">
+                            <span>Continue as Guest</span>
+                        </button>
+
+                        <p class="form-footer">
+                            Don't have an account? <a href="#" class="switch-tab" data-tab="signup">Sign Up</a>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="auth-form hidden" id="signupForm">
+                    <h2>Create Account</h2>
+                    <p class="form-subtitle">Join us to start planning your adventures</p>
+
+                    <!-- Progress Steps -->
+                    <div class="signup-progress">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <span>Basic Info</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-number">2</div>
+                            <span>Location</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-number">3</div>
+                            <span>Security</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="4">
+                            <div class="step-number">4</div>
+                            <span>Preferences</span>
+                        </div>
+                    </div>
+
+                    <form id="signupFormElement">
+                        <!-- Step 1: Basic Info -->
+                        <div class="signup-step active" data-step="1">
+                            <div class="form-group">
+                                <label for="signupName">Full Name</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M3 18C3 14.134 6.134 11 10 11s7 3.134 7 7" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <input type="text" id="signupName" placeholder="John Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signupEmail">Email Address</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M3 4H17V16H3V4Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                        <path d="M3 4L10 11L17 4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                    </svg>
+                                    <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                                    <span class="validation-icon"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signupPhone">Phone Number</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M6 3H8L9 7L7 8C7 8 7 10 10 13C13 16 15 16 15 16L16 14L20 15L19 17C19 17 17 20 10 13C3 6 6 4 6 4L6 3Z" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <input type="tel" id="signupPhone" placeholder="+1 (555) 000-0000" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Location -->
+                        <div class="signup-step" data-step="2">
+                            <div class="form-group">
+                                <label for="signupCity">City</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M10 2C6.68629 2 4 4.68629 4 8C4 11.7 8.33333 16.5 10 18C11.6667 16.5 16 11.7 16 8C16 4.68629 13.3137 2 10 2Z" stroke="currentColor" stroke-width="1.5"/>
+                                        <circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <input type="text" id="signupCity" placeholder="New York" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signupCountry">Country</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M3 10H17M10 3C11 5 12 7 12 10C12 13 11 15 10 17M10 3C9 5 8 7 8 10C8 13 9 15 10 17" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <select id="signupCountry" required>
+                                        <option value="">Select Country</option>
+                                        <option value="US">🇺🇸 United States</option>
+                                        <option value="GB">🇬🇧 United Kingdom</option>
+                                        <option value="CA">🇨🇦 Canada</option>
+                                        <option value="AU">🇦🇺 Australia</option>
+                                        <option value="PK">🇵🇰 Pakistan</option>
+                                        <option value="IN">🇮🇳 India</option>
+                                        <option value="FR">🇫🇷 France</option>
+                                        <option value="DE">🇩🇪 Germany</option>
+                                        <option value="IT">🇮🇹 Italy</option>
+                                        <option value="ES">🇪🇸 Spain</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Security -->
+                        <div class="signup-step" data-step="3">
+                            <div class="form-group">
+                                <label for="signupPassword">Password</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M7 8V5C7 3.34315 8.34315 2 10 2C11.6569 2 13 3.34315 13 5V8" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <input type="password" id="signupPassword" placeholder="••••••••" required>
+                                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M10 4C5 4 2 10 2 10s3 6 8 6 8-6 8-6-3-6-8-6z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                            <circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-meter">
+                                        <div class="strength-fill"></div>
+                                    </div>
+                                    <span class="strength-text">Weak</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signupConfirmPassword">Confirm Password</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M7 8V5C7 3.34315 8.34315 2 10 2C11.6569 2 13 3.34315 13 5V8" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <input type="password" id="signupConfirmPassword" placeholder="••••••••" required>
+                                    <span class="match-indicator"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Preferences (Optional) -->
+                        <div class="signup-step" data-step="4">
+                            <p class="step-subtitle">Help us personalize your experience (Optional)</p>
+                            
+                            <div class="form-group">
+                                <label>Travel Interests</label>
+                                <div class="tag-selector">
+                                    <button type="button" class="tag-btn" data-value="beach">🏖️ Beach</button>
+                                    <button type="button" class="tag-btn" data-value="adventure">🏔️ Adventure</button>
+                                    <button type="button" class="tag-btn" data-value="culture">🏛️ Culture</button>
+                                    <button type="button" class="tag-btn" data-value="food">🍽️ Food</button>
+                                    <button type="button" class="tag-btn" data-value="nature">🌲 Nature</button>
+                                    <button type="button" class="tag-btn" data-value="luxury">💎 Luxury</button>
+                                    <button type="button" class="tag-btn" data-value="budget">💰 Budget</button>
+                                    <button type="button" class="tag-btn" data-value="nightlife">🌃 Nightlife</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="budgetRange">Typical Budget Range (USD)</label>
+                                <div class="range-slider">
+                                    <input type="range" id="budgetRange" min="500" max="10000" step="500" value="3000">
+                                    <div class="range-value">$<span id="budgetValue">3000</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" id="prevBtn" disabled>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M12 16L6 10L12 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <span>Back</span>
+                            </button>
+                            <button type="button" class="btn btn-primary" id="nextBtn">
+                                <span>Next</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M8 4L14 10L8 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <button type="submit" class="btn btn-primary hidden" id="submitBtn">
+                                <span>Create Account</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4 10L8 14L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <p class="form-footer">
+                            Already have an account? <a href="#" class="switch-tab" data-tab="login">Login</a>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Pending Approval Message -->
+                <div class="approval-message hidden" id="approvalMessage">
+                    <div class="approval-icon">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="32" r="30" fill="#10B981" opacity="0.1"/>
+                            <path d="M20 32L28 40L44 24" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2>Registration Successful!</h2>
+                    <p>Your account has been created and is pending admin approval. We'll send you an email once your account is activated.</p>
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
+

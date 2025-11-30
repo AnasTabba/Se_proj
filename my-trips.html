@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Trips | SAFAR</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/my-trips.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="15" stroke="#2D3748" stroke-width="2" fill="none"/>
+                    <path d="M20 10L25 20L20 30L15 20L20 10Z" fill="#2D3748"/>
+                </svg>
+                <span>SAFAR</span>
+            </div>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-icon-btn">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                        <path d="M1 1H4L6 13H17L19 5H5" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="7" cy="18" r="1" fill="currentColor"/>
+                        <circle cx="16" cy="18" r="1" fill="currentColor"/>
+                    </svg>
+                    <span class="badge" id="cartBadge">0</span>
+                </a>
+                <a href="dashboard.html" class="nav-icon-btn">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                        <path d="M3 9L11 2L19 9V19C19 19.5304 18.7893 20.0391 18.4142 20.4142C18.0391 20.7893 17.5304 21 17 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V9Z" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="my-trips-main">
+        <div class="container">
+            <div class="page-header">
+                <h1>My Trips</h1>
+                <a href="plan-trip.html" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 6V14M6 10H14" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    Plan New Trip
+                </a>
+            </div>
+
+            <!-- Tabs -->
+            <div class="trips-tabs">
+                <button class="tab-button active" data-tab="upcoming">
+                    Upcoming
+                    <span class="tab-count" id="upcomingCount">0</span>
+                </button>
+                <button class="tab-button" data-tab="past">
+                    Past
+                    <span class="tab-count" id="pastCount">0</span>
+                </button>
+                <button class="tab-button" data-tab="cancelled">
+                    Cancelled
+                    <span class="tab-count" id="cancelledCount">0</span>
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content active" id="upcomingTab">
+                <div class="trips-grid" id="upcomingTrips">
+                    <!-- Trips will be loaded here -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="pastTab">
+                <div class="trips-grid" id="pastTrips">
+                    <!-- Trips will be loaded here -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="cancelledTab">
+                <div class="trips-grid" id="cancelledTrips">
+                    <!-- Trips will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Trip Detail Modal -->
+    <div class="modal hidden" id="tripModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+            <div id="modalContent">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/my-trips.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SAFAR</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: var(--spacing-sm); text-decoration: none; color: inherit;">
+                    <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="15" stroke="#2D3748" stroke-width="2" fill="none"/>
+                        <path d="M20 10L25 20L20 30L15 20L20 10Z" fill="#2D3748"/>
+                    </svg>
+                    <span>SAFAR</span>
+                </a>
+            </div>
+
+            <div class="nav-search">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M13 13L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <input type="text" placeholder="Search destinations...">
+            </div>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-icon-btn" id="cartBtn">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                        <path d="M1 1H4L6 13H17L19 5H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="7" cy="18" r="1" fill="currentColor"/>
+                        <circle cx="16" cy="18" r="1" fill="currentColor"/>
+                    </svg>
+                    <span class="badge" id="cartBadge">0</span>
+                </a>
+
+                <button class="nav-icon-btn" id="notificationBtn">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                        <path d="M11 5C8.5 5 6.5 7 6.5 9.5V13L4 15.5H18L15.5 13V9.5C15.5 7 13.5 5 11 5Z" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M9.5 15.5V16.5C9.5 17.3284 10.1716 18 11 18C11.8284 18 12.5 17.3284 12.5 16.5V15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="badge notification-badge">2</span>
+                </button>
+
+                <div class="user-menu">
+                    <button class="user-avatar" id="userMenuBtn">
+                        <span>JD</span>
+                    </button>
+                    <div class="user-dropdown hidden" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="user-info">
+                                <div class="user-name">John Doe</div>
+                                <div class="user-email">john@example.com</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#profile" class="dropdown-item">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M3 15C3 12 5.5 10 9 10C12.5 10 15 12 15 15" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            My Profile
+                        </a>
+                        <a href="my-trips.html" class="dropdown-item">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <rect x="3" y="4" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M7 2V6M11 2V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            My Trips
+                        </a>
+                        <a href="#settings" class="dropdown-item">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M9 1V3M9 15V17M17 9H15M3 9H1M14.5 3.5L13 5M5 13L3.5 14.5M14.5 14.5L13 13M5 5L3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="index.html" class="dropdown-item logout">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path d="M7 15H4C3.44772 15 3 14.5523 3 14V4C3 3.44772 3.44772 3 4 3H7M11 12L15 9M15 9L11 6M15 9H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-text">
+                    <h1>Welcome back, John 👋</h1>
+                    <p>Ready to plan your next adventure?</p>
+                </div>
+                <div class="welcome-date">
+                    <div class="date-label">Today</div>
+                    <div class="date-value" id="currentDate">November 29, 2025</div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon upcoming">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="6" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 3V6M16 3V6M3 10H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Upcoming Trips</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon saved">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 21L12 16L5 21V5C5 3.89543 5.89543 3 7 3H17C18.1046 3 19 3.89543 19 5V21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Saved Itineraries</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon cart">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M2 2H4L6 14H18L20 6H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="8" cy="20" r="1" fill="currentColor"/>
+                            <circle cx="17" cy="20" r="1" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Cart Items</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon places">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C8.13401 2 5 5.13401 5 9C5 14.25 11 20 12 21C13 20 19 14.25 19 9C19 5.13401 15.866 2 12 2Z" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Places Visited</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-header">
+                <h2>Quick Actions</h2>
+            </div>
+            <div class="actions-grid">
+                <a href="plan-trip.html" class="action-card primary">
+                    <div class="action-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M14 8V14M14 14V20M14 14H20M14 14H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="action-content">
+                        <h3>Plan New Trip</h3>
+                        <p>Start planning your next adventure</p>
+                    </div>
+                </a>
+
+                <a href="my-trips.html" class="action-card">
+                    <div class="action-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <rect x="4" y="6" width="20" height="17" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M9 3V6M19 3V6M4 11H24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="action-content">
+                        <h3>My Bookings</h3>
+                        <p>View and manage your trips</p>
+                    </div>
+                </a>
+
+                <a href="suggestions.html" class="action-card">
+                    <div class="action-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M6 14H22M14 6C15.5 8 17 10 17 14C17 18 15.5 20 14 22M14 6C12.5 8 11 10 11 14C11 18 12.5 20 14 22" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="action-content">
+                        <h3>Browse Destinations</h3>
+                        <p>Explore popular places</p>
+                    </div>
+                </a>
+
+                <a href="#saved" class="action-card">
+                    <div class="action-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <path d="M22 24L14 19L6 24V6C6 4.89543 6.89543 4 8 4H20C21.1046 4 22 4.89543 22 6V24Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="action-content">
+                        <h3>Saved Trips</h3>
+                        <p>Access your saved itineraries</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Upcoming Trips -->
+            <div class="section-header">
+                <h2>Upcoming Trips</h2>
+                <a href="my-trips.html" class="view-all">View All →</a>
+            </div>
+            <div class="trips-carousel">
+                <div class="trip-card">
+                    <div class="trip-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="trip-badge">In 12 Days</div>
+                    </div>
+                    <div class="trip-details">
+                        <h3>Paris, France</h3>
+                        <div class="trip-date">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V3M11 1V3M2 6H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span>Dec 12 - Dec 18, 2025</span>
+                        </div>
+                        <div class="trip-info">
+                            <span>6 Days • Hotel + Flight</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline">View Details</button>
+                    </div>
+                </div>
+
+                <div class="trip-card">
+                    <div class="trip-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="trip-badge">In 25 Days</div>
+                    </div>
+                    <div class="trip-details">
+                        <h3>Tokyo, Japan</h3>
+                        <div class="trip-date">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V3M11 1V3M2 6H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span>Dec 25 - Jan 2, 2026</span>
+                        </div>
+                        <div class="trip-info">
+                            <span>8 Days • Hotel + Train</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline">View Details</button>
+                    </div>
+                </div>
+
+                <div class="trip-card">
+                    <div class="trip-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="trip-badge">In 40 Days</div>
+                    </div>
+                    <div class="trip-details">
+                        <h3>Bali, Indonesia</h3>
+                        <div class="trip-date">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V3M11 1V3M2 6H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span>Jan 10 - Jan 17, 2026</span>
+                        </div>
+                        <div class="trip-info">
+                            <span>7 Days • Resort + Flight</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Destinations -->
+            <div class="section-header">
+                <h2>Browse All Trips</h2>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400') center/cover;">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 17.5L8.5 16.1C4 12.1 1 9.4 1 6.1C1 3.4 3.1 1.25 5.75 1.25C7.3 1.25 8.8 2 10 3.2C11.2 2 12.7 1.25 14.25 1.25C16.9 1.25 19 3.4 19 6.1C19 9.4 16 12.1 11.5 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="destination-overlay">
+                            <h3>Paris</h3>
+                            <div class="destination-rating">
+                                <span>⭐ 4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-footer">
+                        <span class="destination-price">From $1,200</span>
+                        <button class="btn-add-quick" onclick="addQuickTrip('Paris, France', 1200)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=400') center/cover;">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 17.5L8.5 16.1C4 12.1 1 9.4 1 6.1C1 3.4 3.1 1.25 5.75 1.25C7.3 1.25 8.8 2 10 3.2C11.2 2 12.7 1.25 14.25 1.25C16.9 1.25 19 3.4 19 6.1C19 9.4 16 12.1 11.5 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="destination-overlay">
+                            <h3>Rome</h3>
+                            <div class="destination-rating">
+                                <span>⭐ 4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-footer">
+                        <span class="destination-price">From $980</span>
+                        <button class="btn-add-quick" onclick="addQuickTrip('Rome, Italy', 980)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?w=400') center/cover;">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 17.5L8.5 16.1C4 12.1 1 9.4 1 6.1C1 3.4 3.1 1.25 5.75 1.25C7.3 1.25 8.8 2 10 3.2C11.2 2 12.7 1.25 14.25 1.25C16.9 1.25 19 3.4 19 6.1C19 9.4 16 12.1 11.5 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="destination-overlay">
+                            <h3>Barcelona</h3>
+                            <div class="destination-rating">
+                                <span>⭐ 4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-footer">
+                        <span class="destination-price">From $890</span>
+                        <button class="btn-add-quick" onclick="addQuickTrip('Barcelona, Spain', 890)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=400') center/cover;">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 17.5L8.5 16.1C4 12.1 1 9.4 1 6.1C1 3.4 3.1 1.25 5.75 1.25C7.3 1.25 8.8 2 10 3.2C11.2 2 12.7 1.25 14.25 1.25C16.9 1.25 19 3.4 19 6.1C19 9.4 16 12.1 11.5 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="destination-overlay">
+                            <h3>Dubai</h3>
+                            <div class="destination-rating">
+                                <span>⭐ 4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-footer">
+                        <span class="destination-price">From $1,450</span>
+                        <button class="btn-add-quick" onclick="addQuickTrip('Dubai, UAE', 1450)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400') center/cover;">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 17.5L8.5 16.1C4 12.1 1 9.4 1 6.1C1 3.4 3.1 1.25 5.75 1.25C7.3 1.25 8.8 2 10 3.2C11.2 2 12.7 1.25 14.25 1.25C16.9 1.25 19 3.4 19 6.1C19 9.4 16 12.1 11.5 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="destination-overlay">
+                            <h3>Tokyo</h3>
+                            <div class="destination-rating">
+                                <span>⭐ 4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-footer">
+                        <span class="destination-price">From $1,680</span>
+                        <button class="btn-add-quick" onclick="addQuickTrip('Tokyo, Japan', 1680)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=400') center/cover;">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 17.5L8.5 16.1C4 12.1 1 9.4 1 6.1C1 3.4 3.1 1.25 5.75 1.25C7.3 1.25 8.8 2 10 3.2C11.2 2 12.7 1.25 14.25 1.25C16.9 1.25 19 3.4 19 6.1C19 9.4 16 12.1 11.5 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="destination-overlay">
+                            <h3>Bali</h3>
+                            <div class="destination-rating">
+                                <span>⭐ 4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-footer">
+                        <span class="destination-price">From $750</span>
+                        <button class="btn-add-quick" onclick="addQuickTrip('Bali, Indonesia', 750)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=400') center/cover;">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 17.5L8.5 16.1C4 12.1 1 9.4 1 6.1C1 3.4 3.1 1.25 5.75 1.25C7.3 1.25 8.8 2 10 3.2C11.2 2 12.7 1.25 14.25 1.25C16.9 1.25 19 3.4 19 6.1C19 9.4 16 12.1 11.5 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="destination-overlay">
+                            <h3>London</h3>
+                            <div class="destination-rating">
+                                <span>⭐ 4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-footer">
+                        <span class="destination-price">From $1,350</span>
+                        <button class="btn-add-quick" onclick="addQuickTrip('London, UK', 1350)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400') center/cover;">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 17.5L8.5 16.1C4 12.1 1 9.4 1 6.1C1 3.4 3.1 1.25 5.75 1.25C7.3 1.25 8.8 2 10 3.2C11.2 2 12.7 1.25 14.25 1.25C16.9 1.25 19 3.4 19 6.1C19 9.4 16 12.1 11.5 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="destination-overlay">
+                            <h3>Istanbul</h3>
+                            <div class="destination-rating">
+                                <span>⭐ 4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-footer">
+                        <span class="destination-price">From $680</span>
+                        <button class="btn-add-quick" onclick="addQuickTrip('Istanbul, Turkey', 680)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+
